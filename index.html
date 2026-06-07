@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111827" />
+    <title>MediaForge TWA</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Панель застосунку">
+        <div>
+          <p class="eyebrow">Telegram Web App</p>
+          <h1>MediaForge</h1>
+        </div>
+        <div class="status-pill" id="tgStatus">Browser mode</div>
+      </section>
+
+      <section class="workspace">
+        <aside class="control-panel" aria-label="Налаштування обробки">
+          <div class="panel-block">
+            <div class="section-title">
+              <h2>Автопайплайн</h2>
+              <button class="icon-button" id="randomizeBtn" type="button" title="Згенерувати новий профіль">
+                <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+
+            <label class="field">
+              <span>Профіль</span>
+              <select id="preset">
+                <option value="balanced">Збалансований</option>
+                <option value="soft">М'яка унікалізація</option>
+                <option value="strong">Сильна унікалізація</option>
+                <option value="marketplace">Маркетплейси</option>
+              </select>
+            </label>
+
+            <div class="toggle-row">
+              <label><input id="stripMeta" type="checkbox" checked /> Прибрати метадані</label>
+              <label><input id="watermark" type="checkbox" /> Тихий водяний знак</label>
+              <label><input id="autoDownload" type="checkbox" /> Автозавантаження</label>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <h2>Трансформації</h2>
+            <label class="range-field">
+              <span>Кадрування</span>
+              <output id="cropValue">3%</output>
+              <input id="crop" type="range" min="0" max="12" value="3" />
+            </label>
+            <label class="range-field">
+              <span>Поворот</span>
+              <output id="rotateValue">0.4°</output>
+              <input id="rotate" type="range" min="0" max="2" value="0.4" step="0.1" />
+            </label>
+            <label class="range-field">
+              <span>Колір</span>
+              <output id="colorValue">8</output>
+              <input id="color" type="range" min="0" max="25" value="8" />
+            </label>
+            <label class="range-field">
+              <span>Шум</span>
+              <output id="noiseValue">5</output>
+              <input id="noise" type="range" min="0" max="18" value="5" />
+            </label>
+            <label class="range-field">
+              <span>Розмір</span>
+              <output id="resizeValue">96%</output>
+              <input id="resize" type="range" min="80" max="112" value="96" />
+            </label>
+          </div>
+
+          <div class="panel-block stats-grid">
+            <div>
+              <span>Файлів</span>
+              <strong id="fileCount">0</strong>
+            </div>
+            <div>
+              <span>Готово</span>
+              <strong id="doneCount">0</strong>
+            </div>
+            <div>
+              <span>Профіль ID</span>
+              <strong id="profileId">—</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="main-panel">
+          <label class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" accept="image/*,video/*" multiple />
+            <span class="drop-icon" aria-hidden="true">⬆</span>
+            <strong>Додайте фото або короткі відео</strong>
+            <span>Перетягніть файли сюди або натисніть для вибору. Обробка виконується локально в браузері.</span>
+          </label>
+
+          <div class="toolbar">
+            <button class="primary-button" id="processBtn" type="button">Обробити чергу</button>
+            <button class="secondary-button" id="downloadAllBtn" type="button" disabled>Завантажити все</button>
+            <button class="ghost-button" id="clearBtn" type="button">Очистити</button>
+          </div>
+
+          <div class="queue" id="queue" aria-live="polite">
+            <div class="empty-state">
+              <h2>Черга порожня</h2>
+              <p>Після додавання файлів тут з'являться прев'ю, статуси та кнопки експорту.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="itemTemplate">
+      <article class="media-item">
+        <div class="thumb-wrap"></div>
+        <div class="item-body">
+          <div class="item-head">
+            <div>
+              <h3></h3>
+              <p class="meta"></p>
+            </div>
+            <span class="badge">Очікує</span>
+          </div>
+          <div class="progress-track"><span></span></div>
+          <div class="item-actions">
+            <button class="secondary-button process-one" type="button">Обробити</button>
+            <button class="ghost-button download-one" type="button" disabled>Експорт</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
